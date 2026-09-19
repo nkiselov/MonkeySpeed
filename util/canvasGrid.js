@@ -2,7 +2,7 @@ function makeCanvasGrid(canvas,w,h){
     let ctx = canvas.getContext('2d')
     let width = canvas.width
     let height = canvas.height
-    const inset = 0.1
+    const inset = 0.05
     let lx = width*inset, hx = width*(1-inset)
     let ly = height*inset, hy = height*(1-inset)
     let dv = (hy-ly)-h/w*(hx-lx)
@@ -42,6 +42,7 @@ function makeCanvasGrid(canvas,w,h){
                 ctx.moveTo(from.x,from.y)
                 ctx.lineTo(to.x,to.y)
             }
+            ctx.stroke()
         }
     }
 }

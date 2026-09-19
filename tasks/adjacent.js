@@ -1,5 +1,6 @@
 function makeAdjacentQuestion(){
     let qu = new Question()
+    
     let canvas = makeCanvas(800,600)
     let answerField = makeInput()
     let html = makevbox([canvas,answerField])
@@ -19,7 +20,7 @@ function makeAdjacentQuestion(){
             let tot = 0
             for(let i=0; i<w; i++){
                 for(let j=0; j<h; j++){
-                    arr[i][j] = Math.random()<0.3?1:0
+                    arr[i][j] = prob(0.3)?1:0
                     tot+=arr[i][j]
                 }
             }
@@ -45,11 +46,9 @@ function makeAdjacentQuestion(){
                 ctx.fillRect(bds.lx,bds.ly,bds.hx-bds.lx,bds.hy-bds.ly)
             }
         }
-        grid.drawGrid()
         ctx.strokeStyle = "black"
         ctx.lineWidth = 1.5
-        ctx.stroke()
-        console.log(ans)
+        grid.drawGrid()
     }
     qu.validate = ()=>validateNumAnswer(answerField.value,ans)
     qu.penalty = 5000

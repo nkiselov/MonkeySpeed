@@ -14,9 +14,9 @@ function makeListAddQuestion(){
     let numList = []
     let numSum = 0
     qu.generate = async ()=>{
-        length = Math.floor(Math.random()*5+7)
+        length = randInt(7,11)
         numList = Array(length).fill(0).map(
-            ()=>Math.floor(Math.random()*6+2)
+            ()=>randInt(2,7)
         )
         numSum = numList.reduce((x,c)=>x+c,0)
         numberRow.innerHTML = numList.join(' ')

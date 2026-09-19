@@ -1,0 +1,19 @@
+.amidakuji > .swapGrid{
+    display: grid;
+    grid-auto-rows: 2.5rem;
+}
+
+.amidakuji > .swapGrid > input{
+    width: 2rem;
+    caret-color: transparent;
+}
+
+.amidakuji > .swapGrid > .swapCol{
+    background: black;
+    border-radius: 1rem;
+    margin-top: 30%;
+    margin-bottom: 30%;
+    left: 40%;
+    position: relative;
+    width: 10%;
+}

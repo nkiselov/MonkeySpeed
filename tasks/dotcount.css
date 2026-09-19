@@ -1,0 +1,8 @@
+.dotcount > canvas{
+    border: 1px solid black;
+    margin: 10px;
+}
+
+.dotcount{
+    justify-content: start;
+}

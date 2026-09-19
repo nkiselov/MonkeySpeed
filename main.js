@@ -7,11 +7,13 @@ document.body.appendChild(loadScreen.html)
 await sleep(0)
 
 // MAKE QUESTIONS
-const REPS = 10
-const TIME = 2*60*1000
+const REPS = 5
+const TIME = 10*60*1000
 let questionGenerator = [
-    makeAdjacentQuestion,
-    makeListAddQuestion
+    makeListAddQuestion,
+    makeDotCountQuestion,
+    makeAmidakujiQuestion,
+    makeAdjacentQuestion
 ]
 let questions = []
 for(let i=0; i<REPS; i++){
