@@ -1,17 +1,11 @@
-function makeCanvasDots(canvas,dotcount){
+function makeCanvasDots(canvas,dotcount,spacing = 40){
     let ctx = canvas.getContext('2d')
     let width = canvas.width
     let height = canvas.height
     const inset = 0.05
-    const spacing = 40
     let lx = width*inset, hx = width*(1-inset)
     let ly = height*inset, hy = height*(1-inset)
     let dots = []
-    function dist(pt0,pt1){
-        let dx = pt1[0]-pt0[0]
-        let dy = pt1[1]-pt0[1]
-        return Math.sqrt(dx*dx+dy*dy)
-    }
     while(dots.length<dotcount){
         let newDot = [randFloat(lx,hx),randFloat(ly,hy)]
         let good = true
@@ -25,12 +19,24 @@ function makeCanvasDots(canvas,dotcount){
     }
     return {
         getDot: i => dots[i],
-        drawDots: () => {
+        drawDots: (pos=null,fillStyle=null) => {
             dots.forEach(dot=>{
+                let curFill = ctx.fillStyle
+                if(pos && dist(dot,pos)<spacing/2)
+                    ctx.fillStyle = fillStyle
                 ctx.beginPath()
-                ctx.arc(dot[0],dot[1],4,0,2*Math.PI)
+                ctx.arc(dot[0],dot[1],6,0,2*Math.PI)
                 ctx.fill()
+                ctx.fillStyle = curFill
             })
+        },
+        getNearDotIndex: pos => {
+            for(let i=0; i<dots.length; i++){
+                if(dist(pos,dots[i])<spacing/2){
+                    return i
+                }
+            }
+            return -1
         }
     }
 }

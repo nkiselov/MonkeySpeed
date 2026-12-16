@@ -1,0 +1,7 @@
+.gridpath{
+    justify-content: start;
+}
+
+.gridpath > canvas{
+    height: 600px;
+}

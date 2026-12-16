@@ -10,6 +10,8 @@ await sleep(0)
 const REPS = 5
 const TIME = 10*60*1000
 let questionGenerator = [
+    makeGridPathQuestion,
+    makeConnectionsQuestion,
     makeListAddQuestion,
     makeDotCountQuestion,
     makeAmidakujiQuestion,

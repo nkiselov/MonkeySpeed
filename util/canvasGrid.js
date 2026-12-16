@@ -19,15 +19,16 @@ function makeCanvasGrid(canvas,w,h){
     function getIntersection(i,j){
         return {x: lx+i*cellSize, y: ly+j*cellSize}
     }
+    function getBounds(i,j){
+        return {
+            lx: lx+i*cellSize,
+            hx: lx+i*cellSize+cellSize,
+            ly: ly+j*cellSize,
+            hy: ly+j*cellSize+cellSize
+        }
+    }
     return {
-        getBounds: (i,j) => {
-            return {
-                lx: lx+i*cellSize,
-                hx: lx+i*cellSize+cellSize,
-                ly: ly+j*cellSize,
-                hy: ly+j*cellSize+cellSize
-            }
-        },
+        getBounds: getBounds,
         getIntersection: getIntersection,
         drawGrid: () => {
             for(let i=0; i<=w; i++){
@@ -42,6 +43,16 @@ function makeCanvasGrid(canvas,w,h){
                 ctx.moveTo(from.x,from.y)
                 ctx.lineTo(to.x,to.y)
             }
+            ctx.stroke()
+        },
+        highlightCell: (i,j) => {
+            let bds = getBounds(i,j)
+            ctx.beginPath()
+            ctx.moveTo(bds.lx,bds.ly)
+            ctx.lineTo(bds.hx,bds.ly)
+            ctx.lineTo(bds.hx,bds.hy)
+            ctx.lineTo(bds.lx,bds.hy)
+            ctx.lineTo(bds.lx,bds.ly)
             ctx.stroke()
         }
     }

@@ -1,7 +1,7 @@
 function makeDotCountQuestion(){
     let qu = new Question()
 
-    let canvas = makeCanvas(800,600)
+    let canvas = makeCanvas(1200,800)
     let answerField = makeInput()
     let html = makevbox([canvas,answerField])
     html.classList.add('dotcount','question')
@@ -13,7 +13,7 @@ function makeDotCountQuestion(){
     let canvasDots
     let ans = 0
     qu.generate = ()=>{
-        let dotcount = randInt(15,25)
+        let dotcount = randInt(20,30)
         let ctx = canvas.getContext('2d')
         canvasDots = makeCanvasDots(canvas,dotcount)
         ctx.fillStyle = "black"

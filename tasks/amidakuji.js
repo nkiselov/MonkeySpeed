@@ -8,15 +8,17 @@ function makeAmidakujiQuestion(){
     let html = makevbox([swapGrid])
     html.classList.add('amidakuji','question')
     qu.setHTML(html)
+    let selectionArray
     qu.initUI = ()=>{
         answerFields[0].focus()
-        qu.makeArrowsListener(makeSelectionArray(0,answerFields,[ARROW_UP,ARROW_LEFT],[ARROW_DOWN,ARROW_RIGHT]))
+        selectionArray = makeSelectionArray(0,answerFields,[ARROW_UP,ARROW_LEFT],[ARROW_DOWN,ARROW_RIGHT])
+        qu.makeArrowsListener(selectionArray.listener)
     }
     
     let answer
     qu.generate = async ()=>{
         let rowCount = 3
-        let swapCount = 6 //randInt(4,6)
+        let swapCount = 8 //randInt(4,6)
         swapGrid.style = `grid-template-columns: repeat(${swapCount+2}, minmax(0, 1fr));`
         for(let i=0; i<rowCount; i++){
             let txt = makeh(i+1)
@@ -32,6 +34,7 @@ function makeAmidakujiQuestion(){
                 }
                 if (/[0-9]/.test(e.key)) {
                     ansField.value = e.key
+                    selectionArray.triggerUp()
                 }
             })
             swapGrid.appendChild(ansField)

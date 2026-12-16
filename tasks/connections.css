@@ -1,0 +1,9 @@
+.connections > canvas{
+    border: 1px solid black;
+    margin: 10px;
+    height: 600px;
+}
+
+.connections{
+    justify-content: start;
+}

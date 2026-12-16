@@ -1,7 +1,7 @@
 function makeAdjacentQuestion(){
     let qu = new Question()
     
-    let canvas = makeCanvas(800,600)
+    let canvas = makeCanvas(1200,800)
     let answerField = makeInput()
     let html = makevbox([canvas,answerField])
     html.classList.add('adjacent','question')
